@@ -1,8 +1,12 @@
 # Predicting departure delays at scheduled departure
 
+![Exclude delay causes from pre-departure predictions](overview.svg)
+
 **Which flights should operations flag for a delay of at least 15 minutes?** The [classification notebook](ClassificationFlightData.ipynb) compares LightGBM, XGBoost, random forest and logistic regression for eight high-volume carriers.
 
-The notebook favours LightGBM for a small precision advantage and faster training. Hyperparameter tuning was stopped early. Before operational use, I would compare recall at a fixed number of alerts per shift. A team with capacity for 20 interventions needs to know how many delayed flights those 20 alerts catch.
+**Model audit.** The original pipeline uses flags derived from recorded delay causes, including carrier and weather delays. Those fields describe the outcome and introduce data leakage. The reported scores cannot establish performance at scheduled departure. The notebook is retained as a historical experiment.
+
+For a fresh evaluation, remove all five cause flags, compute historical rankings using only earlier flights and verify the origin ranking joins on the origin airport. The original test transformation joins it on destination. Compare recall at a fixed alert budget on an untouched later period.
 
 ## Evaluation design
 
@@ -14,7 +18,9 @@ The notebook favours LightGBM for a small precision advantage and faster trainin
 
 [Marketing attribution](https://github.com/merteygi/AttributionModels) · [Retention dashboard](https://github.com/merteygi/cohort_analysis_demo) · [SQL case study](https://github.com/merteygi/SQL_Examples)
 
-## Source fields
+<details>
+<summary>Source field dictionary</summary>
+
 <b>FL_DATE</b>: Flight Date (yyyymmdd)<br>
 <b>OP_UNIQUE_CARRIER</b>: Unique Carrier Code<br>
 <b>OP_CARRIER_FL_NUM</b>: Flight Number<br>
@@ -37,3 +43,5 @@ The notebook favours LightGBM for a small precision advantage and faster trainin
 <b>NAS_DELAY</b>: National Air System Delay, in Minutes<br>
 <b>SECURITY_DELAY</b>: Security Delay, in Minutes<br>
 <b>LATE_AIRCRAFT_DELAY</b>: Late Aircraft Delay, in Minutes<br>
+
+</details>
