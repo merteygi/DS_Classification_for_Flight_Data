@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 242" role="img" aria-label="What was known at scheduled departure?" font-family="Arial, sans-serif">
+<rect width="920" height="242" rx="16" fill="#102337"/>
+<text x="32" y="35" fill="#55dfc6" font-size="16">FLIGHT DELAYS   /   FEATURE AUDIT</text><text x="32" y="76" fill="#f4f8ff" font-size="29">What was known at scheduled departure?</text><text x="32" y="128" fill="#55dfc6" font-size="21">Available at prediction time</text><text x="32" y="170" fill="#f4f8ff" font-size="20">Route, schedule, distance</text><text x="475" y="128" fill="#ffb598" font-size="21">Exclude from the model</text><text x="475" y="170" fill="#f4f8ff" font-size="20">Delay causes and actual arrival time</text>
+</svg>
