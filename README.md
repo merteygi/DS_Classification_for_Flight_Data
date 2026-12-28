@@ -10,6 +10,10 @@ The notebook favours LightGBM for a small precision advantage and faster trainin
 - The prediction cutoff is scheduled departure. Actual departure, arrival and retrospective delay causes would leak future information. Audit feature timestamps before relying on model scores.
 - The original CSV files are absent. The notebook preserves the analysis and requires local data paths to rerun.
 
+## More of my analysis
+
+[Marketing attribution](https://github.com/merteygi/AttributionModels) · [Retention dashboard](https://github.com/merteygi/cohort_analysis_demo) · [SQL case study](https://github.com/merteygi/SQL_Examples)
+
 ## Source fields
 <b>FL_DATE</b>: Flight Date (yyyymmdd)<br>
 <b>OP_UNIQUE_CARRIER</b>: Unique Carrier Code<br>
