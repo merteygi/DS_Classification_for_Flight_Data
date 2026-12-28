@@ -1,7 +1,16 @@
-# Classification for Fligth Data : Delayed or Not
-My study of classifiying whether a flight is delayed by looking at the given flight dataset.
+# Predicting departure delays at scheduled departure
 
-## Given Dataset Features
+**Which flights should operations flag for a delay of at least 15 minutes?** The [classification notebook](ClassificationFlightData.ipynb) compares LightGBM, XGBoost, random forest and logistic regression for eight high-volume carriers.
+
+The notebook favours LightGBM for a small precision advantage and faster training. Hyperparameter tuning was stopped early. Before operational use, I would compare recall at a fixed number of alerts per shift. A team with capacity for 20 interventions needs to know how many delayed flights those 20 alerts catch.
+
+## Evaluation design
+
+- Training and validation cover July 2018 through June 2019. July and August 2019 form the designated test period.
+- The prediction cutoff is scheduled departure. Actual departure, arrival and retrospective delay causes would leak future information. Audit feature timestamps before relying on model scores.
+- The original CSV files are absent. The notebook preserves the analysis and requires local data paths to rerun.
+
+## Source fields
 <b>FL_DATE</b>: Flight Date (yyyymmdd)<br>
 <b>OP_UNIQUE_CARRIER</b>: Unique Carrier Code<br>
 <b>OP_CARRIER_FL_NUM</b>: Flight Number<br>
@@ -24,10 +33,3 @@ My study of classifiying whether a flight is delayed by looking at the given fli
 <b>NAS_DELAY</b>: National Air System Delay, in Minutes<br>
 <b>SECURITY_DELAY</b>: Security Delay, in Minutes<br>
 <b>LATE_AIRCRAFT_DELAY</b>: Late Aircraft Delay, in Minutes<br>
-
-## Things to note:
-* Data consists of 14 months, where 12 months (07.2018 - 06.2019) are for training/validation and
-2 months (07.2019 - 08.2019) for testing purposes.
-* DepDelay is your target variable. From an operational perspective, flight is classified as delayed, when it is late 15 minutes or more.
-* Scheduled departure time of the flight is the last available moment for doing prediction.
-* For modeling/analysis use a subset of 8 carriers, which are the most common in the dataset.
